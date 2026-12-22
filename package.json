@@ -1,0 +1,9 @@
+{
+  "name": "yangtze-campus-3d",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --check web_explorer/app.js && node tests/cameras.mjs"
+  }
+}

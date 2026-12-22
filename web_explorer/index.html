@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#10151c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="data:," />
+  <title>庭院校园 — 3D 自由探索</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/": "./vendor/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Minimal editorial brand header -->
+  <header class="hud-card brand-card">
+    <div class="brand-dot"></div>
+    <div>
+      <div class="brand-title">庭院校园</div>
+      <div class="brand-sub">原创示例 · 三维漫游</div>
+    </div>
+  </header>
+
+  <!-- Mobile Controls Toggle Pill -->
+  <button id="controls-toggle" class="hud-card controls-toggle" type="button" aria-expanded="false" aria-controls="controls-card">
+    <span class="toggle-icon" aria-hidden="true">☰</span>
+    <span>控制</span>
+  </button>
+
+  <!-- Mode & Atmosphere Controls -->
+  <aside class="hud-card controls-card" id="controls-card">
+    <div class="ctrl-row">
+      <span class="ctrl-label">模式</span>
+      <div class="segmented" id="mode-switch">
+        <button data-mode="orbit" class="active">航拍</button>
+        <button data-mode="walk">步行</button>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">时段</span>
+      <div class="segmented" id="time-switch">
+        <button data-time="morning">清晨</button>
+        <button data-time="noon">正午</button>
+        <button data-time="golden" class="active">黄金</button>
+        <button data-time="dusk">黄昏</button>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-label">远雾</span>
+      <input id="fog-slider" type="range" min="0" max="100" value="42" />
+    </div>
+    <div class="status-line">
+      <span id="hud-fps">-- FPS</span>
+      <span class="sep">·</span>
+      <span id="hud-pos">X -- &nbsp;Z --</span>
+    </div>
+  </aside>
+
+  <!-- Bottom Landmark Teleport Bar -->
+  <nav class="landmark-wrap">
+    <div class="hud-card landmark-bar" id="landmark-bar">
+    </div>
+    <div class="hint-line" id="hint-line">左键拖动旋转 · 右键平移 · 滚轮缩放 · WASD 移动 · Q/E 升降 · Shift 加速</div>
+  </nav>
+
+  <!-- Subtle Loading Screen -->
+  <div id="loading-overlay">
+    <div class="loading-box">
+      <div class="loading-title">庭院校园</div>
+      <div class="loading-rule"></div>
+      <div class="loading-status" id="loading-status">正在加载三维校园场景…</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Walk crosshair / hint -->
+  <div id="walk-hint" class="hidden">步行模式：按住左键拖动环顾 · WASD 行走 · Shift 慢跑 · 空格小跳</div>
+
+  <!-- Touch Walk Controls (shown on touch/mobile in walk mode) -->
+  <div id="mobile-walk-pad" class="hidden" aria-hidden="true">
+    <div id="joy-base" class="hud-card joy-base">
+      <div id="joy-knob" class="joy-knob"></div>
+    </div>
+    <div class="walk-actions">
+      <button id="btn-sprint" class="hud-card action-btn" type="button">慢跑</button>
+      <button id="btn-jump" class="hud-card action-btn" type="button">跳跃</button>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Local input data and intermediate Blender files
+/build/
+*.blend*
+*.glb
+!/web_explorer/assets/courtyard.glb
+*.gltf
+*.fbx
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.osm
+*.pbf
+*.geojson
+.env*
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+node_modules/
+Thumbs.db
