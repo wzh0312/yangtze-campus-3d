@@ -1,0 +1,29 @@
+{
+  "base_html_sha256": "d73bfd240df521800ab14b754d44d63775b69a167c32e65b56ee79ce0710c498",
+  "base_glb_sha256": "5b094a37d0a9de0fee0f71e2a716bd20c2bf8c9043e30d484323c0bcfb9ce873",
+  "v38_html_sha256": "6cbf7390c50e773f25df53f7daa660a854dd55dd5188710d80e778f391236648",
+  "v38_glb_sha256": "5f43071e8a8d25fdd8c8acda3d5e7efdb8974169abb9e969893e71183585f505",
+  "glb_bytes": 82351000,
+  "html_bytes": 20660056,
+  "untouched_old_nodes": 2377,
+  "untouched_old_meshes": 412,
+  "untouched_orig_BIN_bytes": 80254128,
+  "new_object": "V38_MainRear_SouthFootway",
+  "footway_triangle_count": 16,
+  "curb_faces": 36,
+  "unchanged_modules": 8,
+  "retained_V37_tour_pond_SW_four_courts": true,
+  "actual_mesh_derived_north_walk_nav_tris": 4,
+  "east_joint": [
+    [
+      -116.18869023438477,
+      74.155,
+      0.103
+    ],
+    [
+      -114.77327503376337,
+      72.10499999999999,
+      0.103
+    ]
+  ]
+}
