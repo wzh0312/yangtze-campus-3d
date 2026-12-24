@@ -3,13 +3,12 @@
 *.blend*
 *.glb
 !/web_explorer/assets/courtyard.glb
-!/v38/yangtze_east_campus_v38.glb
-!/v38/yangtze_east_campus_v38.blend
+!/campus/yangtze_east_campus.glb
+!/campus/yangtze_east_campus.blend
 *.gltf
 *.fbx
 *.zip
 *.jpg
-!/v38/*.jpg
 *.jpeg
 *.png
 *.webp

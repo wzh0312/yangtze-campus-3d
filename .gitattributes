@@ -3,4 +3,4 @@
 *.png binary
 *.blend binary
 *.jpg binary
-v38/** -text
+campus/** -text

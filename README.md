@@ -1,19 +1,16 @@
 # 长江大学东校区 · 三维校园漫游工具
 
-这是从长江大学东校区 v15 工程整理出的开源代码和一座可运行的示例校园。浏览器用 Three.js 展示场景，Blender 脚本生成楼房、树木、材质和模型。项目由个人维护，未获校方背书。
+这是长江大学东校区三维校园模型与开源漫游工具，另附一座可运行的虚构庭院示例。浏览器用 Three.js 展示场景，Blender 脚本生成楼房、树木、材质和模型。项目由个人维护，未获校方背书。
 
-**下载后默认打开虚构的庭院校园；最新的东校区 V38 实景模型归档位于 `v38/`。** 原有 `web_explorer/` 的 16 个地标视角示例仍保留兼容。
+**下载后 `web_explorer/` 默认打开虚构的庭院校园；东校区主模型位于 `campus/`。** 原有 16 个地标视角示例仍保留兼容。
 
 ![程序生成的庭院校园示例，中央水池和金属圆环](docs/courtyard.png)
 
-## 东校区 V38 最新模型（`v38/`）
+## 东校区主模型（`campus/`）
 
-`v38/` 收录了已验收的 V38（主教后道路与宝石花社区）归档，详见 [v38/README.md](v38/README.md)：
-
-- **离线漫游**：直接用 Chrome 或 Edge 打开 `v38/preview_v38.html`（已内嵌模型和网页资源）。
-- **模型文件**：`v38/yangtze_east_campus_v38.glb`（78.54 MB，Khronos glTF 校验 0 错误 0 警告）与 `v38/yangtze_east_campus_v38.blend`（13.11 MB，可编辑源文件）。
-- **截图与校验**：含 3 张 3D 网页实拍截图、`v38/源代码/` 及 `v38/验收/`（含 SHA-256 校验清单 `文件校验.json`）。
-- **说明**：未包含商业卫星原图；`preview_v38.html` 中的道路/建筑参考轮廓源自 OpenStreetMap（ODbL 1.0）。
+- **离线漫游**：直接用 Chrome 或 Edge 打开 `campus/preview.html`（已内嵌模型与网页资源）。
+- **模型文件**：`campus/yangtze_east_campus.glb`（78.54 MB，glTF 2.0 模型）与 `campus/yangtze_east_campus.blend`（13.11 MB，可编辑 Blender 源文件）。
+- **说明**：未包含商业卫星原图；`campus/preview.html` 中的校界/道路参考轮廓源自 OpenStreetMap（ODbL 1.0）。
 
 ## 在浏览器里打开
 
@@ -31,7 +28,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory web_explorer
 
 ## 接入自己的模型
 
-若你已经有合法使用权限，把东校区 v15 模型放在 `web_explorer/assets/yangtze_east_campus_v15.glb`，用同一个服务打开 [本机东校区模式](http://127.0.0.1:8000/?campus=east)。模型只从当前站点读取。不要把包含私有文件的目录部署到公开服务器。库内的 `east.js` 只定义网格名称、地点名称与镜头相对偏移，加载时从你提供的模型读取实际位置，无法还原实景。此模式的院系及地标名称仅供辨识。
+若你已经有合法使用权限，把东校区模型放在 `web_explorer/assets/yangtze_east_campus_v15.glb`，用同一个服务打开 [本机东校区模式](http://127.0.0.1:8000/?campus=east)。模型只从当前站点读取。不要把包含私有文件的目录部署到公开服务器。库内的 `east.js` 只定义网格名称、地点名称与镜头相对偏移，加载时从你提供的模型读取实际位置，无法还原实景。此模式的院系及地标名称仅供辨识。
 
 要改为自己的场景，请修改 `web_explorer/courtyard.js` 中的模型相对路径、地点和机位。Blender 使用米，坐标 `(x, y, z)` 对应网页 `(x, z, -y)`。草叶仅在名为 `FIELD_South_Pasture` 的网格朝上的三角形上生成，普通模型可以不提供这个网格。
 

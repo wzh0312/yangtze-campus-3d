@@ -68,24 +68,17 @@ class Release(unittest.TestCase):
             ast.parse(p.read_text("utf-8"))
         if not (ROOT/".git").exists():
             return  # The downloadable source archive has no Git index.
-        v38_manifest=ROOT/"v38/验收/文件校验.json"
-        v38_allowed=set()
-        if v38_manifest.exists():
-            import hashlib
-            entries=json.loads(v38_manifest.read_text("utf-8"))
-            v38_allowed={"v38/README.md","v38/验收/文件校验.json"}
-            for rel,size,sha in entries:
-                norm="v38/"+rel.replace("\\","/")
-                v38_allowed.add(norm)
-                fp=ROOT/norm
-                self.assertEqual(fp.stat().st_size,size,norm)
-                self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest(),sha,norm)
+        campus_allowed={
+            "campus/yangtze_east_campus.glb",
+            "campus/yangtze_east_campus.blend",
+            "campus/preview.html",
+        }
         files=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("\0")
         for f in filter(None,files):
             if f in ("web_explorer/assets/courtyard.glb","docs/courtyard.png"):
                 continue
-            if f in v38_allowed:
-                if Path(f).suffix.lower() in {".glb",".blend",".jpg",".png"}:
+            if f in campus_allowed:
+                if Path(f).suffix.lower() in {".glb",".blend"}:
                     continue
                 body=(ROOT/f).read_text("utf8")
                 self.assertNotRegex(body,r"(?i)(?:192\.168\.\d+\.|gh[pousr]_[a-z\d]{28,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
