@@ -1,53 +1,67 @@
-# 长江大学东校区 · 三维校园漫游工具
+# 长江大学东校区 · 3D 校园模型与漫游工具
 
-这是长江大学东校区三维校园模型与开源漫游工具，另附一座可运行的虚构庭院示例。浏览器用 Three.js 展示场景，Blender 脚本生成楼房、树木、材质和模型。项目由个人维护，未获校方背书。
+长江大学东校区三维校园模型与开源漫游工具集。仓库包含可直接离线打开的东校区 3D 模型（网页预览、GLB、Blender 源文件），以及一套基于 Three.js 与 Blender Python 的轻量化漫游前端、程序化建模脚本和原创庭院示例。
 
-**下载后 `web_explorer/` 默认打开虚构的庭院校园；东校区主模型位于 `campus/`。** 原有 16 个地标视角示例仍保留兼容。
+> 项目由个人维护，校名与地标名称仅作辨识之用，未获校方背书。
 
-![程序生成的庭院校园示例，中央水池和金属圆环](docs/courtyard.png)
+## 快速开始
 
-## 东校区主模型（`campus/`）
+下载 [源码压缩包](https://github.com/wzh0312/yangtze-campus-3d/archive/refs/heads/main.zip) 并解压（或 `git clone` 本仓库）：
 
-- **离线漫游**：直接用 Chrome 或 Edge 打开 `campus/preview.html`（已内嵌模型与网页资源）。
-- **模型文件**：`campus/yangtze_east_campus.glb`（78.54 MB，glTF 2.0 模型）与 `campus/yangtze_east_campus.blend`（13.11 MB，可编辑 Blender 源文件）。
-- **说明**：未包含商业卫星原图；`campus/preview.html` 中的校界/道路参考轮廓源自 OpenStreetMap（ODbL 1.0）。
+1. **离线浏览东校区 3D 校园**：直接用最新版 Chrome 或 Edge 双击打开 `campus/preview.html`（单文件内嵌模型与网页资源，无需搭建本地服务或配置地图密钥，支持航拍、步行模式、地标跳转与全校巡游）。
+2. **查看或二次编辑模型**：
+   - `campus/yangtze_east_campus.glb`（78.54 MB，glTF 2.0，可直接导入各类 3D 查看器与引擎）
+   - `campus/yangtze_east_campus.blend`（13.11 MB，Blender 可编辑工程文件）
 
-## 在浏览器里打开
+## 仓库结构
 
-下载 [源码压缩包](https://github.com/wzh0312/yangtze-campus-3d/archive/refs/heads/main.zip) 并解压。在仓库根目录运行以下命令，需要 Python 3。
+| 目录 | 说明 |
+| --- | --- |
+| `campus/` | 东校区主模型与离线漫游页（`preview.html`、`yangtze_east_campus.glb`、`yangtze_east_campus.blend`） |
+| `web_explorer/` | 轻量化 Three.js 校园漫游前端与虚构庭院示例（默认加载 `assets/courtyard.glb`） |
+| `blender/` | Blender 程序化建模、PBR 材质生成、GLB 导出与几何质检脚本 |
+| `tests/` | 资源完整性、机位配置、公开范围与浏览器交互测试 |
+
+## 运行轻量化漫游前端（`web_explorer/`）
+
+`web_explorer/` 内置了一座程序生成的虚构庭院校园示例，适合学习或二次开发自定义 3D 校园漫游页。因 ES Module 加载限制，需通过本地静态服务打开（需要 Python 3 和支持 WebGL 2 的浏览器）：
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory web_explorer
 ```
 
-打开 [本机校园](http://127.0.0.1:8000/)。示例模型和网页依赖都已放在仓库中，无需密钥、账号或外部地图服务。浏览器需要支持 WebGL 2，直接双击 HTML 会受到模块加载限制。
+启动后访问 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)（或直接定位到 [水景机位](http://127.0.0.1:8000/?view=pool)）：
 
-- 选择底栏的 8 个地点可直接飞到目标。鼠标拖动旋转，滚轮缩放，右键拖动平移。
-- 步行模式用 WASD 移动，按住 Shift 加速，空格跳跃。手机点开右上角的控制面板，用摇杆行走。
-- 选择清晨、正午、黄金时段或黄昏，用远雾滑块观察光照和能见度。可用 [水景机位](http://127.0.0.1:8000/?view=pool) 直接开场。
+- **视角控制**：左键旋转、滚轮缩放、右键平移；底部地标栏支持一键飞行定位。
+- **步行模式**：`WASD` 移动、`Shift` 加速、`Space` 跳跃；移动端可点右上角控制面板开启虚拟摇杆。
+- **环境调节**：支持清晨、正午、黄金时段、黄昏切换以及远雾滑块调节。
 
-## 接入自己的模型
+![程序生成的庭院校园示例，中央水池和金属圆环](docs/courtyard.png)
 
-若你已经有合法使用权限，把东校区模型放在 `web_explorer/assets/yangtze_east_campus_v15.glb`，用同一个服务打开 [本机东校区模式](http://127.0.0.1:8000/?campus=east)。模型只从当前站点读取。不要把包含私有文件的目录部署到公开服务器。库内的 `east.js` 只定义网格名称、地点名称与镜头相对偏移，加载时从你提供的模型读取实际位置，无法还原实景。此模式的院系及地标名称仅供辨识。
+### 接入自定义场景
 
-要改为自己的场景，请修改 `web_explorer/courtyard.js` 中的模型相对路径、地点和机位。Blender 使用米，坐标 `(x, y, z)` 对应网页 `(x, z, -y)`。草叶仅在名为 `FIELD_South_Pasture` 的网格朝上的三角形上生成，普通模型可以不提供这个网格。
+- 若要在 `web_explorer/` 中加载东校区模型，可将 `campus/yangtze_east_campus.glb` 复制为 `web_explorer/assets/yangtze_east_campus_v15.glb`，再访问 [http://127.0.0.1:8000/?campus=east](http://127.0.0.1:8000/?campus=east) 启用 16 个预设地标机位。
+- 若要替换为其他校园或建筑模型，直接修改 `web_explorer/courtyard.js` 中的模型路径、地点和相机参数。Blender 坐标 `(x, y, z)`（单位：米）对应网页坐标 `(x, z, -y)`；草叶仅在名为 `FIELD_South_Pasture` 的网格朝上三角面上生成，普通模型可省略。
 
-## 重新建模
+## Blender 程序化建模（`blender/`）
 
-使用 Blender 5.3.1 验证过以下命令。从根目录启动两个独立后台进程，依次运行。可以把 `blender` 替换成可执行文件的路径。
+以下流程已在 Blender 5.3.1 验证，仅依赖 Blender 自带 Python，在仓库根目录依次执行：
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 --python blender/build_demo.py
 blender --background --factory-startup --python-exit-code 1 --python blender/export_campus_glb.py -- --forbid-sat-tex
 ```
 
-第一条命令把可编辑场景写到 `build/campus.blend`，第二条会重新生成 `web_explorer/assets/courtyard.glb`。两条命令都只需 Blender 自带的 Python。重新运行前请另存你改过的示例文件。
+第一条命令生成可编辑的 `build/campus.blend`，第二条导出 `web_explorer/assets/courtyard.glb`（重新运行前请先备份你的修改）。
 
-- 调整 `blender/build_demo.py` 的 `BLOCKS` 可改楼栋的位置、尺寸、楼层和屋顶。示例有 15 个建筑体块和 178 棵树，使用独立设计的庭院、林荫道、水景与门廊。
-- `buildings.py`、`mesh.py` 和 `campus_props.py` 提供教学楼、宿舍、连廊和共享道具，`campus_materials.py` 和导出器负责程序材质和纹理生成。
-- `qa.py` 用连通分量和包围盒检查支撑关系，`levels.py` 从分层几何识别楼层。示例构建检查楼栋平面和悬空部件。原工程专用的测绘校正、逐栋比对和部署脚本未包含在内。
+- `build_demo.py`：定义庭院示例的 `BLOCKS` 布局（15 个建筑体块与 178 棵树）。
+- `buildings.py`、`mesh.py`、`campus_props.py`：教学楼、宿舍、连廊及公共设施生成器。
+- `campus_materials.py`、`export_campus_glb.py`：程序化材质、贴图烘焙与 GLB 导出。
+- `qa.py`、`levels.py`：连通分量悬空检测、支撑校验与分层楼层识别。
 
-## 检查
+## 校验与测试
+
+需要 Python 3 与 Node.js 22+：
 
 ```sh
 python -m pip install Pillow
@@ -56,7 +70,7 @@ node --check web_explorer/app.js
 node tests/cameras.mjs
 ```
 
-使用 Node.js 22 或更新版本。要验证实际交互，可另装 Playwright，按顺序执行以下命令。已具备授权模型时可加 `--east`。
+如需验证实际浏览器渲染与交互，可安装 Playwright（配合东校区模式可加 `--east`）：
 
 ```sh
 python -m pip install playwright
@@ -65,6 +79,9 @@ python tests/browser.py
 python tests/browser.py --mobile
 ```
 
-## 使用与转载
+## 许可与数据说明
 
-原创程序、示例几何和示例截图使用 [GPL-3.0-or-later](LICENSE)。Three.js 使用原作者的 MIT 许可。另见[来源和适用范围](NOTICE.md)。提交改动请只包含有权公开的文件。
+- 原创代码、程序化示例几何与示例截图采用 [GPL-3.0-or-later](LICENSE) 许可。
+- `web_explorer/vendor/` 随附的 Three.js r170 采用 [MIT 许可](web_explorer/vendor/LICENSE)。
+- `campus/preview.html` 未包含商业卫星原图；其中用于校界与道路对照的参考轮廓源自 OpenStreetMap（© OpenStreetMap contributors，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)）。
+- 完整来源与适用范围见 [NOTICE.md](NOTICE.md)。提交改动请只包含有权公开的文件。
