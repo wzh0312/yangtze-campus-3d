@@ -1,6 +1,6 @@
 # 长江大学东校区 · 3D 校园模型与漫游工具
 
-长江大学东校区三维校园模型与开源漫游工具集。仓库包含可直接离线打开的东校区 3D 模型（网页预览、GLB、Blender 源文件），以及一套基于 Three.js 与 Blender Python 的轻量化漫游前端、程序化建模脚本和原创庭院示例。
+长江大学东校区三维校园模型与漫游工具集。仓库包含可直接离线打开的东校区 3D 模型（网页预览、GLB、Blender 源文件），以及一套基于 Three.js 与 Blender Python 的轻量化漫游前端、程序化建模脚本和原创庭院示例。
 
 > 项目由个人维护，校名与地标名称仅作辨识之用，未获校方背书。
 
@@ -81,7 +81,7 @@ python tests/browser.py --mobile
 
 ## 许可与数据说明
 
-- 原创代码、程序化示例几何与示例截图采用 [GPL-3.0-or-later](LICENSE) 许可。
+- 原创代码、程序化示例几何与示例截图采用 [MIT + NO CLAUDE (MITNC-1.0)](LICENSE) 许可（源码可见，非 OSI 开源协议）。
 - `web_explorer/vendor/` 随附的 Three.js r170 采用 [MIT 许可](web_explorer/vendor/LICENSE)。
 - `campus/preview.html` 未包含商业卫星原图；其中用于校界与道路对照的参考轮廓源自 OpenStreetMap（© OpenStreetMap contributors，[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)）。
 - 完整来源与适用范围见 [NOTICE.md](NOTICE.md)。提交改动请只包含有权公开的文件。
